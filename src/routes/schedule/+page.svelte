@@ -104,7 +104,7 @@
 
   onMount(async () => {
     if (!$userProfile) { goto('/'); return }
-    await loadMonth(selectedYear, selectedMonth)
+await loadMonth(selectedYear, selectedMonth)
   })
 </script>
 
@@ -114,14 +114,14 @@
     <AIcon path={mdiHome} size="36px" class="text-gray-500" />
   </button>
 
-  <div class="flex items-center gap-2 mt-4 mb-4">
-    <div class="text-2xl font-bold grow">Training Schedule</div>
+  <div class="flex flex-wrap items-center gap-2 mt-4 mb-4">
+    <div class="text-2xl font-bold basis-full sm:basis-auto sm:grow">Training Schedule</div>
     <div class="relative">
       <button
         class="flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-gray-700 px-2 py-1 rounded hover:bg-gray-200 transition-colors"
         onclick={() => showSubscribe = !showSubscribe}
       >
-        <AIcon path={mdiRss} size="18px" /><span class="hidden sm:inline">Subscribe</span>
+        <AIcon path={mdiRss} size="18px" /><span>Subscribe</span>
       </button>
       {#if showSubscribe}
         <!-- bottom sheet on mobile, dropdown on sm+ -->
@@ -151,18 +151,20 @@
               <AIcon path={copied ? mdiCheck : mdiContentCopy} size="16px" class={copied ? 'text-green-500' : ''} />
             </button>
           </div>
-          <p class="text-xs text-gray-400 mt-1.5">Paste the URL into Google Calendar → "Add by URL"</p>
+          <p class="text-xs text-gray-400 mt-1.5">If the button doesn't work, copy the link and add it as a calendar subscription in your calendar app.</p>
           </div>
         </div>
       {/if}
     </div>
-    <button class="text-gray-500 disabled:opacity-30 p-1" onclick={prevMonth} disabled={loading}>
-      <AIcon path={mdiChevronLeft} size="24px" />
-    </button>
-    <span class="font-bold w-44 text-center">{MONTH_NAMES[selectedMonth]} {selectedYear}</span>
-    <button class="text-gray-500 disabled:opacity-30 p-1" onclick={nextMonth} disabled={loading}>
-      <AIcon path={mdiChevronRight} size="24px" />
-    </button>
+    <div class="flex items-center">
+      <button class="text-gray-500 disabled:opacity-30 p-1" onclick={prevMonth} disabled={loading}>
+        <AIcon path={mdiChevronLeft} size="24px" />
+      </button>
+      <span class="font-bold w-44 text-center">{MONTH_NAMES[selectedMonth]} {selectedYear}</span>
+      <button class="text-gray-500 disabled:opacity-30 p-1" onclick={nextMonth} disabled={loading}>
+        <AIcon path={mdiChevronRight} size="24px" />
+      </button>
+    </div>
   </div>
 
   <div class="bg-white rounded shadow overflow-hidden">
