@@ -29,21 +29,23 @@
   }
 
   const STATUS_LABELS = {
-    pending:          'Pending review',
-    rejected:         'Rejected',
-    confirmed:        'Confirmed',
-    ordered:          'Ordered',
-    awaiting_payment: 'Awaiting payment',
-    closed:           'Closed',
+    pending:              'Pending review',
+    rejected:             'Rejected',
+    confirmed:            'Confirmed',
+    ordered:              'Ordered',
+    awaiting_payment:     'Awaiting payment',
+    awaiting_collection:  'Awaiting collection',
+    closed:               'Closed',
   }
 
   const STATUS_COLORS = {
-    pending:          'bg-yellow-100 text-yellow-700',
-    rejected:         'bg-red-100 text-red-700',
-    confirmed:        'bg-blue-100 text-blue-700',
-    ordered:          'bg-indigo-100 text-indigo-700',
-    awaiting_payment: 'bg-orange-100 text-orange-700',
-    closed:           'bg-gray-100 text-gray-500',
+    pending:              'bg-yellow-100 text-yellow-700',
+    rejected:             'bg-red-100 text-red-700',
+    confirmed:            'bg-blue-100 text-blue-700',
+    ordered:              'bg-indigo-100 text-indigo-700',
+    awaiting_payment:     'bg-orange-100 text-orange-700',
+    awaiting_collection:  'bg-purple-100 text-purple-700',
+    closed:               'bg-gray-100 text-gray-500',
   }
 
   async function load() {

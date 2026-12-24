@@ -27,12 +27,13 @@ function encodeMessage(to, subject, body) {
 }
 
 const STATUS_LABELS = {
-  pending:          'Pending',
-  rejected:         'Rejected',
-  confirmed:        'Confirmed',
-  ordered:          'Ordered',
-  awaiting_payment: 'Awaiting Payment',
-  closed:           'Closed',
+  pending:              'Pending',
+  rejected:             'Rejected',
+  confirmed:            'Confirmed',
+  ordered:              'Ordered',
+  awaiting_payment:     'Awaiting Payment',
+  awaiting_collection:  'Awaiting Collection',
+  closed:               'Closed',
 }
 
 exports.notifyOrderStatus = onCall(async (request) => {
